@@ -4,7 +4,7 @@ WEB := web
 CARGO := cargo
 NODE := node
 
-.PHONY: all core release vectors web cpp panel stickers relay web-serve test verify clean
+.PHONY: all core release vectors web cpp panel stickers relay web-serve package test verify clean
 
 all: core vectors web cpp panel stickers
 
@@ -18,7 +18,7 @@ vectors: core
 	cd $(CORE) && ./target/debug/telekilo --store /tmp/telekilo-vectors.tkv gen-vectors --out ../vectors/interop.json
 
 web:
-	cd $(WEB) && npm install --no-audit --no-fund && npm run build && node scripts/build-site.mjs
+	cd $(WEB) && npm ci --no-audit --no-fund && npm run build && node scripts/build-site.mjs
 
 cpp:
 	mkdir -p clients/cpp/build && cd clients/cpp && \
@@ -32,6 +32,10 @@ panel:
 stickers:
 	python3 stickers/generate.py
 	python3 tests/test_stickers.py
+
+package: release cpp panel web
+	rm -rf dist
+	./scripts/package-artifacts.sh 0.1.0 dist
 
 relay: core
 	cd $(CORE) && ./target/debug/telekilo-relay --port 8080 --web-root $(CURDIR)/web/dist
@@ -51,4 +55,4 @@ verify: core vectors panel cpp
 
 clean:
 	cd $(CORE) && $(CARGO) clean
-	rm -rf $(WEB)/dist $(WEB)/node_modules clients/cpp/build clients/embedded-c/kilo-panel
+	rm -rf $(WEB)/dist $(WEB)/node_modules clients/cpp/build clients/embedded-c/kilo-panel dist

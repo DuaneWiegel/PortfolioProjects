@@ -10,11 +10,11 @@
     "serve": "python3 -m http.server 8000"
   },
   "dependencies": {
-    "@noble/ciphers": "^2.5.0",
-    "@noble/curves": "^2.5.0",
-    "@noble/hashes": "^2.5.0"
+    "@noble/ciphers": "2.5.0",
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "esbuild": "0.25.12"
   }
 }

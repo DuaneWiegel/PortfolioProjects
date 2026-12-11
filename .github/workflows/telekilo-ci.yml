@@ -1,0 +1,107 @@
+name: telekilo ci
+
+on:
+  pull_request:
+    paths:
+      - 'telekilo/**'
+      - '.github/workflows/telekilo-ci.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'telekilo/**'
+      - '.github/workflows/telekilo-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telekilo-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  verify:
+    name: rust, js, c++, embedded and sticker suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: check out
+        uses: actions/checkout@v4
+
+      - name: install rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: telekilo/core
+
+      - name: install node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: toolchain versions
+        run: |
+          rustc --version
+          cargo --version
+          node --version
+          python3 --version
+          g++ --version | head -1
+
+      - name: rust tests
+        working-directory: telekilo
+        run: cd core && cargo test --all-targets
+
+      - name: build core binaries
+        working-directory: telekilo
+        run: cd core && cargo build -p telekilo-relay -p telekilo-cli -p telekilo-bridge
+
+      - name: javascript vectors and live rust conversation
+        working-directory: telekilo/web
+        run: node scripts/interop.test.mjs
+
+      - name: web asset checks
+        working-directory: telekilo
+        run: python3 tests/test_web_assets.py
+
+      - name: sticker pack checks
+        working-directory: telekilo
+        run: python3 tests/test_stickers.py
+
+      - name: c++ client build, vectors and live conversation
+        working-directory: telekilo
+        run: python3 tests/e2e_cpp.py
+
+      - name: embedded panel build and conversation
+        working-directory: telekilo
+        run: python3 tests/e2e_fridge.py
+
+      - name: cli end-to-end
+        working-directory: telekilo
+        run: python3 tests/e2e_relay.py
+
+      - name: release packaging dry run
+        working-directory: telekilo
+        run: |
+          cd core && cargo build --release -p telekilo-cli -p telekilo-relay -p telekilo-bridge && cd ..
+          ./scripts/build-cpp.sh
+          ./scripts/build-panel.sh
+          ./scripts/package-artifacts.sh 0.0.0-ci "$RUNNER_TEMP/dist"
+          ls -l "$RUNNER_TEMP/dist"
+
+      - name: upload ci artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telekilo-ci-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/dist/*.tar.gz
+            ${{ runner.temp }}/dist/SHA256SUMS
+          if-no-files-found: warn
+          retention-days: 7
