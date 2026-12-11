@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+<defs>
+<radialGradient id="glow" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="128" cy="148" rx="90" ry="84" fill="#1b1230" opacity="0.18"/>
+<ellipse cx="128" cy="140" rx="86" ry="80" fill="#b892ff"/>
+<ellipse cx="128" cy="122" rx="68" ry="54" fill="url(#glow)"/>
+<circle cx="96" cy="126" r="11" fill="#1b1230"/>
+<circle cx="160" cy="126" r="11" fill="#1b1230"/>
+<circle cx="100" cy="121" r="4" fill="#ffffff"/>
+<circle cx="164" cy="121" r="4" fill="#ffffff"/>
+<path d="M104 154 q24 34 48 0 q-24 12 -48 0z" fill="#1b1230"/>
+<circle cx="46" cy="54" r="9" fill="#ff4d6d"><animate attributeName="cy" values="54;32;54" dur="1.0s" repeatCount="indefinite"/></circle>
+<circle cx="86" cy="32" r="9" fill="#ffd166"><animate attributeName="cy" values="32;10;32" dur="1.2s" repeatCount="indefinite"/></circle>
+<circle cx="128" cy="50" r="9" fill="#2ec4b6"><animate attributeName="cy" values="50;28;50" dur="1.4s" repeatCount="indefinite"/></circle>
+<circle cx="176" cy="30" r="9" fill="#b892ff"><animate attributeName="cy" values="30;8;30" dur="1.6s" repeatCount="indefinite"/></circle>
+<circle cx="212" cy="58" r="9" fill="#ff9f1c"><animate attributeName="cy" values="58;36;58" dur="1.8s" repeatCount="indefinite"/></circle>
+<path d="M92 96 l-14 -28 M128 90 l0 -32 M164 96 l14 -28" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+</svg>

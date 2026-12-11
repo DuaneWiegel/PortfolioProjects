@@ -1,0 +1,18 @@
+[package]
+name = "telekilo-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "telekilo-bridge"
+path = "src/main.rs"
+
+[dependencies]
+telekilo-client = { workspace = true }
+telekilo-protocol = { workspace = true }
+telekilo-crypto = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }
+clap = { version = "4", features = ["derive", "env"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }

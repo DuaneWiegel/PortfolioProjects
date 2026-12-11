@@ -1,0 +1,20 @@
+{
+  "name": "@telekilo/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Telekilo web client: sealed sender, double ratchet, sticker packs",
+  "scripts": {
+    "build": "node scripts/build-vendor.mjs",
+    "test": "node scripts/interop.test.mjs",
+    "serve": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.5.0",
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

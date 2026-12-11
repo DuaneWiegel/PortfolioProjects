@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+<defs>
+<radialGradient id="glow" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M64 210 L64 120 a64 64 0 0 1 128 0 L192 210 L168 190 L144 210 L120 190 L96 210 L72 190 Z" fill="#e0c3fc"/>
+<path d="M84 126 q12 12 24 0" stroke="#1b1230" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M148 126 q12 12 24 0" stroke="#1b1230" stroke-width="7" fill="none" stroke-linecap="round"/>
+<ellipse cx="78" cy="150" rx="14" ry="8" fill="#b892ff" opacity="0.75"/>
+<ellipse cx="178" cy="150" rx="14" ry="8" fill="#b892ff" opacity="0.75"/>
+<path d="M104 154 q24 34 48 0 q-24 12 -48 0z" fill="#1b1230"/>
+<g transform="translate(196 110)"><circle r="26" fill="#fff5e6" opacity="0.9"/><text x="0" y="8" text-anchor="middle" font-family="system-ui" font-size="24" fill="#b892ff">boo</text><animateTransform attributeName="transform" type="translate" values="196 110; 208 100; 196 110" dur="1.5s" repeatCount="indefinite"/></g>
+</svg>

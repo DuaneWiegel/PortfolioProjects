@@ -1,0 +1,21 @@
+[package]
+name = "telekilo-crypto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+x25519-dalek = { version = "2", features = ["static_secrets", "getrandom"] }
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+curve25519-dalek = "4"
+chacha20poly1305 = { version = "0.10", features = ["std"] }
+hkdf = "0.12"
+hmac = "0.12"
+sha2 = "0.10"
+getrandom = "0.2"
+hex = "0.4"
+zeroize = { workspace = true }
+subtle = "2"
+
+[dev-dependencies]
+serde_json = { workspace = true }

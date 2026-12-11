@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+  "telekilo-crypto",
+  "telekilo-protocol",
+  "telekilo-client",
+  "telekilo-relay",
+  "telekilo-cli",
+  "telekilo-bridge",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.75"
+
+[workspace.dependencies]
+telekilo-crypto = { path = "telekilo-crypto" }
+telekilo-protocol = { path = "telekilo-protocol" }
+telekilo-client = { path = "telekilo-client" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+zeroize = { version = "1", features = ["derive"] }

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "license": "CC0-1.0",
+  "packs": [
+    {
+      "id": "cute-critters",
+      "name": "Cute Critters",
+      "cover": "blob-wave.svg"
+    },
+    {
+      "id": "flirty-hearts",
+      "name": "Flirty Hearts",
+      "cover": "wink-kiss.svg"
+    },
+    {
+      "id": "hype-animated",
+      "name": "Hype Animated",
+      "cover": "lets-go.svg"
+    }
+  ]
+}

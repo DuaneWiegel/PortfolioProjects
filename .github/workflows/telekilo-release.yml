@@ -1,0 +1,265 @@
+name: telekilo release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: release tag to build and publish, for example v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telekilo-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: rust binaries on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: install rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: telekilo/core
+          key: release-${{ matrix.os }}
+
+      - name: build release binaries
+        working-directory: telekilo/core
+        run: cargo build --release --locked -p telekilo-cli -p telekilo-relay -p telekilo-bridge
+
+      - name: package
+        working-directory: telekilo
+        shell: bash
+        env:
+          PACKAGE_ONLY: rust
+        run: |
+          VERSION="${{ inputs.tag || github.ref_name }}"
+          VERSION="${VERSION#v}"
+          ./scripts/package-artifacts.sh "$VERSION" "$RUNNER_TEMP/dist"
+
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-${{ matrix.os }}
+          path: ${{ runner.temp }}/dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  native:
+    name: c++ and panel clients on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: build c++ client and run vectors
+        working-directory: telekilo
+        run: ./scripts/build-cpp.sh
+
+      - name: build panel client and run selftest
+        working-directory: telekilo
+        run: ./scripts/build-panel.sh native
+
+      - name: cross compile armv7 panel (best effort)
+        if: matrix.os == 'ubuntu-latest'
+        continue-on-error: true
+        working-directory: telekilo
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-linux-gnueabihf libc6-dev-armhf-cross
+          ./scripts/build-panel.sh arm
+
+      - name: package
+        working-directory: telekilo
+        shell: bash
+        run: |
+          VERSION="${{ inputs.tag || github.ref_name }}"
+          VERSION="${VERSION#v}"
+          PACKAGE_ONLY="cpp panel" ./scripts/package-artifacts.sh "$VERSION" "$RUNNER_TEMP/dist"
+          ( cd "$RUNNER_TEMP/dist" && {
+              if command -v sha256sum >/dev/null 2>&1; then sha256sum ./*.tar.gz | sed 's|  \./|  |';
+              else shasum -a 256 ./*.tar.gz | sed 's|  \./|  |'; fi; } > SHA256SUMS )
+
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/dist/*.tar.gz
+            ${{ runner.temp }}/dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 3
+
+  web:
+    name: web bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: install node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: build vendored crypto bundle and site
+        working-directory: telekilo/web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node scripts/build-site.mjs
+
+      - name: verify the bundle is reproducible
+        working-directory: telekilo/web
+        run: |
+          git diff --exit-code -- vendor/ || {
+            echo "vendor/noble.js is out of date; run npm run build and commit it" >&2
+            exit 1
+          }
+
+      - name: package
+        working-directory: telekilo
+        run: |
+          VERSION="${{ inputs.tag || github.ref_name }}"
+          VERSION="${VERSION#v}"
+          PACKAGE_ONLY=web ./scripts/package-artifacts.sh "$VERSION" "$RUNNER_TEMP/dist"
+
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: ${{ runner.temp }}/dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: publish github release
+    needs: [rust, native, web]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: collect artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/release
+          merge-multiple: true
+
+      - name: checksums
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          rm -f SHA256SUMS
+          sha256sum ./*.tar.gz | sed 's|  \./|  |' > SHA256SUMS
+          cat SHA256SUMS
+          ls -l
+
+      - name: release notes
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          cat > NOTES.md <<'NOTES'
+          Telekilo: a privacy-first messenger with a Rust core implementing X3DH and a
+          double ratchet, sealed sender envelopes, and clients for the web, POSIX, and
+          constrained hardware.
+
+          ## Assets
+
+          | Asset | Contents | Runs on |
+          | --- | --- | --- |
+          | `telekilo-<version>-<os>-<arch>.tar.gz` | `telekilo` CLI, `telekilo-relay`, `telekilo-bridge` | Linux, macOS, Windows |
+          | `telekilo-cpp-<version>-<os>-<arch>.tar.gz` | `kilo` portable client | Linux, macOS |
+          | `telekilo-panel-<version>-<os>-<arch>.tar.gz` | `kilo-panel` embedded client | Linux panels |
+          | `telekilo-panel-<version>-linux-armv7.tar.gz` | static ARMv7 panel client | ARM Linux |
+          | `telekilo-web-<version>.tar.gz` | static web client | any browser |
+          | `SHA256SUMS` | checksums for every asset | |
+
+          ## Quick start
+
+          ```sh
+          tar -xzf telekilo-<version>-linux-x86_64.tar.gz
+          ./telekilo-<version>-linux-x86_64/telekilo-relay --port 8080
+          ./telekilo-<version>-linux-x86_64/telekilo --store me.tkv init
+          ```
+
+          For the web client, unpack `telekilo-web-<version>.tar.gz` and serve it from
+          the relay with `telekilo-relay --port 8080 --web-root <unpacked-dir>`, then open
+          `http://127.0.0.1:8080`.
+
+          ## Verify
+
+          ```sh
+          sha256sum -c SHA256SUMS
+          ```
+
+          ## Honest caveats
+
+          - Binaries are unsigned. macOS users may need
+            `xattr -dr com.apple.quarantine <path>` and Windows may show a SmartScreen prompt.
+          - No third-party security audit yet; see `docs/SECURITY.md` in the source for the
+            threat model and the list of known weaknesses.
+          - The panel and BlackBerry clients put plaintext on a loopback link to
+            `telekilo-bridge`; the ratchet lives on the bridge, not on that hardware.
+          - The C++ client speaks plain HTTP to a relay. Terminate TLS in front of it.
+          NOTES
+          {
+            echo ""
+            echo "Released from $TAG at commit $GITHUB_SHA."
+            echo ""
+            echo "Full verification: run \`make verify\` in \`telekilo/\`."
+          } >> NOTES.md
+
+      - name: publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $TAG exists, uploading assets"
+            gh release upload "$TAG" ./*.tar.gz SHA256SUMS --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            echo "creating release $TAG"
+            gh release create "$TAG" ./*.tar.gz SHA256SUMS \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Telekilo ${TAG#v}" \
+              --notes-file NOTES.md \
+              --target "$GITHUB_SHA" \
+              --latest
+          fi

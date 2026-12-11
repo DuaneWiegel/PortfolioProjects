@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "id": "flirty-hearts",
+  "name": "Flirty Hearts",
+  "author": "Telekilo Sticker Foundry",
+  "license": "CC0-1.0",
+  "version": 1,
+  "cover": "wink-kiss.svg",
+  "stickers": [
+    {
+      "id": "wink-kiss",
+      "name": "Wink & Kiss",
+      "file": "wink-kiss.svg",
+      "animated": true,
+      "tags": [
+        "flirty",
+        "cheeky",
+        "hearts",
+        "animated"
+      ],
+      "alt": "Wink & Kiss sticker from the Flirty Hearts pack"
+    },
+    {
+      "id": "heart-eyes",
+      "name": "Heart Eyes",
+      "file": "heart-eyes.svg",
+      "animated": true,
+      "tags": [
+        "flirty",
+        "cheeky",
+        "hearts",
+        "animated"
+      ],
+      "alt": "Heart Eyes sticker from the Flirty Hearts pack"
+    },
+    {
+      "id": "smug-smirk",
+      "name": "Smug Smirk",
+      "file": "smug-smirk.svg",
+      "animated": false,
+      "tags": [
+        "flirty",
+        "cheeky",
+        "hearts"
+      ],
+      "alt": "Smug Smirk sticker from the Flirty Hearts pack"
+    },
+    {
+      "id": "peach-tease",
+      "name": "Peach Tease",
+      "file": "peach-tease.svg",
+      "animated": false,
+      "tags": [
+        "flirty",
+        "cheeky",
+        "hearts"
+      ],
+      "alt": "Peach Tease sticker from the Flirty Hearts pack"
+    },
+    {
+      "id": "devil-grin",
+      "name": "Devilish Grin",
+      "file": "devil-grin.svg",
+      "animated": true,
+      "tags": [
+        "flirty",
+        "cheeky",
+        "hearts",
+        "animated"
+      ],
+      "alt": "Devilish Grin sticker from the Flirty Hearts pack"
+    },
+    {
+      "id": "blush-boop",
+      "name": "Blush Boop",
+      "file": "blush-boop.svg",
+      "animated": true,
+      "tags": [
+        "flirty",
+        "cheeky",
+        "hearts",
+        "animated"
+      ],
+      "alt": "Blush Boop sticker from the Flirty Hearts pack"
+    }
+  ]
+}

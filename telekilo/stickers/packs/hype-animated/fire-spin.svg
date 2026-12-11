@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+<defs>
+<radialGradient id="glow" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M128 34 q42 44 26 76 q28 -10 30 24 q2 62 -56 78 q-58 -16 -56 -78 q2 -34 30 -24 q-16 -32 26 -76z" fill="#ff9f1c"/>
+<path d="M128 92 q22 26 12 46 q16 -4 15 16 q0 34 -27 44 q-27 -10 -27 -44 q-1 -20 15 -16 q-10 -20 12 -46z" fill="#ffd166"/>
+<circle cx="96" cy="126" r="11" fill="#1b1230"/>
+<circle cx="160" cy="126" r="11" fill="#1b1230"/>
+<circle cx="100" cy="121" r="4" fill="#ffffff"/>
+<circle cx="164" cy="121" r="4" fill="#ffffff"/>
+<path d="M104 154 q24 34 48 0 q-24 12 -48 0z" fill="#1b1230"/>
+<g><animateTransform attributeName="transform" type="rotate" values="0 128 140; 8 128 140; -8 128 140; 0 128 140" dur="1s" repeatCount="indefinite"/></g>
+</svg>

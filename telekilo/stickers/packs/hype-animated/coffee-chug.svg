@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+<defs>
+<radialGradient id="glow" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="128" cy="148" rx="90" ry="84" fill="#1b1230" opacity="0.18"/>
+<ellipse cx="128" cy="140" rx="86" ry="80" fill="#fff5e6"/>
+<ellipse cx="128" cy="122" rx="68" ry="54" fill="url(#glow)"/>
+<path d="M84 126 q12 12 24 0" stroke="#1b1230" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M148 126 q12 12 24 0" stroke="#1b1230" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M104 154 q24 34 48 0 q-24 12 -48 0z" fill="#1b1230"/>
+<g transform="translate(150 168) rotate(-10)"><rect x="0" y="0" width="66" height="72" rx="12" fill="#fff5e6"/><rect x="0" y="0" width="66" height="16" rx="8" fill="#2b2d42"/><path d="M12 22 q10 10 20 0 q10 -10 20 0" stroke="#2b2d42" stroke-width="4" fill="none"/></g>
+<path d="M96 74 q8 -14 0 -26" stroke="#fff5e6" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"><animate attributeName="opacity" values="0.1;0.9;0.1" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M116 74 q8 -14 0 -26" stroke="#fff5e6" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"><animate attributeName="opacity" values="0.1;0.9;0.1" dur="1.5s" repeatCount="indefinite"/></path>
+<path d="M136 74 q8 -14 0 -26" stroke="#fff5e6" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"><animate attributeName="opacity" values="0.1;0.9;0.1" dur="1.7999999999999998s" repeatCount="indefinite"/></path>
+</svg>

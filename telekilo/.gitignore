@@ -1,0 +1,10 @@
+core/target/
+web/node_modules/
+web/dist/
+clients/cpp/build/
+clients/embedded-c/kilo-panel
+*.tkv
+*.tkv.tmp
+bridge-state/
+__pycache__/
+*.pyc

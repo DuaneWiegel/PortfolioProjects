@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="mint">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src *; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Telekilo</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <main id="app" class="app" hidden>
+      <aside class="sidebar">
+        <header class="identity">
+          <div class="brand">
+            <span class="logo" aria-hidden="true">◈</span>
+            <div>
+              <h1>Telekilo</h1>
+              <p class="muted">sealed sender · double ratchet</p>
+            </div>
+          </div>
+          <dl class="identity-meta">
+            <div>
+              <dt>handle</dt>
+              <dd id="own-handle" class="mono">—</dd>
+            </div>
+            <div>
+              <dt>tag rotates</dt>
+              <dd id="tag-countdown" class="mono">—</dd>
+            </div>
+            <div>
+              <dt>privacy</dt>
+              <dd><span id="privacy-score">—</span><span class="muted">/100</span></dd>
+            </div>
+          </dl>
+          <div class="identity-actions">
+            <button id="copy-handle" class="ghost" type="button">copy handle</button>
+            <button id="open-settings" class="ghost" type="button">settings</button>
+          </div>
+        </header>
+
+        <form id="add-contact" class="add-contact">
+          <input
+            id="contact-handle"
+            name="handle"
+            placeholder="paste a 20-char handle"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="20"
+            required
+          />
+          <input id="contact-alias" name="alias" placeholder="alias" autocomplete="off" maxlength="24" />
+          <button type="submit">add</button>
+        </form>
+
+        <ul id="contact-list" class="contact-list" aria-label="Conversations"></ul>
+
+        <footer class="sidebar-footer">
+          <span id="relay-label" class="mono muted">relay —</span>
+          <button id="panic" class="danger" type="button">panic wipe</button>
+        </footer>
+      </aside>
+
+      <section class="chat">
+        <header class="chat-header">
+          <div>
+            <h2 id="chat-title">Select a conversation</h2>
+            <p id="chat-subtitle" class="muted">add a handle or hand yours out</p>
+          </div>
+          <div class="chat-header-actions">
+            <button id="verify" class="ghost" type="button" hidden>verify</button>
+            <button id="open-poll" class="ghost" type="button" hidden>poll</button>
+            <button id="ttl-button" class="ghost" type="button" hidden>ttl</button>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite" aria-label="Messages"></div>
+
+        <form id="composer" class="composer" hidden>
+          <button id="sticker-toggle" class="icon" type="button" title="Sticker picker">☺</button>
+          <button id="file-toggle" class="icon" type="button" title="Send file">⌘</button>
+          <button id="voice-toggle" class="icon" type="button" title="Record voice note">◉</button>
+          <textarea id="message-input" rows="1" placeholder="message…" maxlength="4000"></textarea>
+          <button type="submit" class="send">send</button>
+        </form>
+        <p id="composer-hint" class="composer-hint muted">Everything is end-to-end encrypted. Metadata is the enemy.</p>
+      </section>
+    </main>
+
+    <section id="onboarding" class="modal-backdrop onboarding" hidden>
+      <div class="modal">
+        <h2>Create your identity</h2>
+        <p class="muted">
+          Keys are generated on this device. The vault is encrypted with Argon-scale PBKDF2 and
+          XChaCha20-Poly1305 before it touches localStorage.
+        </p>
+        <label>
+          relay URL
+          <input id="onboard-relay" value="http://127.0.0.1:8080" spellcheck="false" />
+        </label>
+        <label>
+          vault passphrase
+          <input id="onboard-passphrase" type="password" minlength="8" autocomplete="new-password" />
+        </label>
+        <label>
+          repeat passphrase
+          <input id="onboard-passphrase-confirm" type="password" minlength="8" autocomplete="new-password" />
+        </label>
+        <label class="inline">
+          <input id="onboard-disappear" type="checkbox" checked />
+          start with 24h disappearing messages
+        </label>
+        <p id="onboard-error" class="error" role="alert"></p>
+        <button id="onboard-submit" class="primary" type="button">create identity</button>
+      </div>
+    </section>
+
+    <section id="unlock" class="modal-backdrop onboarding" hidden>
+      <div class="modal">
+        <h2>Unlock vault</h2>
+        <p class="muted">Your identity and history are sealed on disk.</p>
+        <label>
+          passphrase
+          <input id="unlock-passphrase" type="password" autocomplete="current-password" />
+        </label>
+        <p id="unlock-error" class="error" role="alert"></p>
+        <button id="unlock-submit" class="primary" type="button">unlock</button>
+        <button id="unlock-wipe" class="danger" type="button">forget this vault</button>
+      </div>
+    </section>
+
+    <section id="sticker-modal" class="modal-backdrop" hidden>
+      <div class="modal wide">
+        <header class="modal-header">
+          <h2>Stickers</h2>
+          <button class="ghost close" data-close type="button">close</button>
+        </header>
+        <nav id="sticker-packs" class="tabs"></nav>
+        <div id="sticker-grid" class="sticker-grid"></div>
+      </div>
+    </section>
+
+    <section id="safety-modal" class="modal-backdrop" hidden>
+      <div class="modal">
+        <header class="modal-header">
+          <h2>Safety number</h2>
+          <button class="ghost close" data-close type="button">close</button>
+        </header>
+        <p class="muted">Compare this out of band. It changes if anyone tampers with the keys.</p>
+        <p id="safety-number" class="safety mono">—</p>
+        <button id="confirm-verify" class="primary" type="button">mark verified</button>
+      </div>
+    </section>
+
+    <section id="settings-modal" class="modal-backdrop" hidden>
+      <div class="modal wide">
+        <header class="modal-header">
+          <h2>Privacy settings</h2>
+          <button class="ghost close" data-close type="button">close</button>
+        </header>
+        <div class="settings">
+          <label>
+            relay
+            <input id="settings-relay" spellcheck="false" />
+          </label>
+          <label>
+            default disappearing timer
+            <select id="settings-ttl">
+              <option value="0">off</option>
+              <option value="300">5 minutes</option>
+              <option value="3600">1 hour</option>
+              <option value="86400" selected>24 hours</option>
+              <option value="604800">7 days</option>
+            </select>
+          </label>
+          <label>
+            accent
+            <select id="settings-accent">
+              <option value="mint">mint</option>
+              <option value="rose">rose</option>
+              <option value="grape">grape</option>
+              <option value="sky">sky</option>
+              <option value="sun">sun</option>
+            </select>
+          </label>
+          <label class="inline">
+            <input id="settings-read-receipts" type="checkbox" />
+            read receipts (off by default, leaks timing)
+          </label>
+          <label class="inline">
+            <input id="settings-typing" type="checkbox" />
+            typing indicators (leaks activity)
+          </label>
+          <label class="inline">
+            <input id="settings-screenshot" type="checkbox" checked />
+            screenshot warning
+          </label>
+          <label class="inline">
+            <input id="settings-stickers" type="checkbox" checked />
+            sticker packs
+          </label>
+          <div class="feature-list" id="feature-list"></div>
+          <div class="settings-actions">
+            <button id="rotate-burner" class="ghost" type="button">rotate burner identity</button>
+            <button id="save-settings" class="primary" type="button">save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="poll-modal" class="modal-backdrop" hidden>
+      <div class="modal">
+        <header class="modal-header">
+          <h2>New poll</h2>
+          <button class="ghost close" data-close type="button">close</button>
+        </header>
+        <label>
+          question
+          <input id="poll-question" maxlength="120" />
+        </label>
+        <label>
+          options (one per line)
+          <textarea id="poll-options" rows="4">yes
+no</textarea>
+        </label>
+        <button id="poll-create" class="primary" type="button">send poll</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="app/main.js"></script>
+  </body>
+</html>
