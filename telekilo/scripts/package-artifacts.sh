@@ -22,7 +22,9 @@ case "$(uname -m)" in
 esac
 
 OS=${PACKAGE_OS:-$OS}
-ARCH=${PACKAGE_ARCH:-$ARCH}
+HOST_ARCH=$ARCH
+TARGET_ARCH=${PACKAGE_ARCH:-}
+ARCH=${TARGET_ARCH:-$ARCH}
 ONLY=${PACKAGE_ONLY:-"rust cpp panel web"}
 
 wanted() {
@@ -69,15 +71,26 @@ if [ -f "$ROOT/clients/cpp/build/kilo" ] && wanted cpp; then
     "$ROOT/THIRD_PARTY.md" "$ROOT/clients/cpp/third_party/LICENCE.md"
 fi
 
-for panel in "$ROOT/clients/embedded-c/kilo-panel" "$ROOT/clients/embedded-c/kilo-panel-armv7"; do
-  [ -f "$panel" ] || continue
-  wanted panel || continue
-  suffix=""
-  case "$panel" in
-    *-armv7) suffix="-armv7" ;;
-  esac
-  package "telekilo-panel-$VERSION-$OS-$ARCH$suffix" "$panel" "$ROOT/LICENSE" "$ROOT/THIRD_PARTY.md"
-done
+PANEL_DIR="$ROOT/clients/embedded-c"
+if wanted panel; then
+  if [ -n "$TARGET_ARCH" ]; then
+    panel_bin="$PANEL_DIR/kilo-panel-$TARGET_ARCH"
+    [ -f "$panel_bin" ] || panel_bin="$PANEL_DIR/kilo-panel"
+    if [ -f "$panel_bin" ]; then
+      package "telekilo-panel-$VERSION-$OS-$TARGET_ARCH" "$panel_bin" \
+        "$ROOT/LICENSE" "$ROOT/THIRD_PARTY.md"
+    fi
+  else
+    if [ -f "$PANEL_DIR/kilo-panel" ]; then
+      package "telekilo-panel-$VERSION-$OS-$HOST_ARCH" "$PANEL_DIR/kilo-panel" \
+        "$ROOT/LICENSE" "$ROOT/THIRD_PARTY.md"
+    fi
+    if [ -f "$PANEL_DIR/kilo-panel-armv7" ]; then
+      package "telekilo-panel-$VERSION-$OS-armv7" "$PANEL_DIR/kilo-panel-armv7" \
+        "$ROOT/LICENSE" "$ROOT/THIRD_PARTY.md"
+    fi
+  fi
+fi
 
 if [ -d "$ROOT/web/dist" ] && wanted web; then
   staged="$WORK/telekilo-web-$VERSION"

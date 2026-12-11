@@ -105,10 +105,6 @@ jobs:
           VERSION="${{ inputs.tag || github.ref_name }}"
           VERSION="${VERSION#v}"
           PACKAGE_ONLY="cpp panel" ./scripts/package-artifacts.sh "$VERSION" "$RUNNER_TEMP/dist"
-          if [ -f clients/embedded-c/kilo-panel-armv7 ]; then
-            PACKAGE_ONLY=panel PACKAGE_ARCH=armv7 ./scripts/package-artifacts.sh "$VERSION" "$RUNNER_TEMP/arm"
-            cp "$RUNNER_TEMP"/arm/*.tar.gz "$RUNNER_TEMP/dist/"
-          fi
           ( cd "$RUNNER_TEMP/dist" && {
               if command -v sha256sum >/dev/null 2>&1; then sha256sum ./*.tar.gz | sed 's|  \./|  |';
               else shasum -a 256 ./*.tar.gz | sed 's|  \./|  |'; fi; } > SHA256SUMS )

@@ -65,9 +65,12 @@ cd core && cargo build --release -p telekilo-cli -p telekilo-relay -p telekilo-b
 ```
 
 `package-artifacts.sh` picks up whichever outputs exist and writes
-`dist/SHA256SUMS`. `PACKAGE_ONLY="rust cpp panel web"` (default), `PACKAGE_OS`,
-`PACKAGE_ARCH` and `PACKAGE_ONLY` are the knobs CI uses to build a single
-platform's tarballs.
+`dist/SHA256SUMS`. `PACKAGE_ONLY` selects which client families to package
+(`rust cpp panel web` by default) and `PACKAGE_OS` overrides the detected OS.
+Setting `PACKAGE_ARCH` marks a cross build: only the binary for that target is
+packaged, and the asset is named after it. Without `PACKAGE_ARCH`, a native
+`kilo-panel` is packaged under the host arch and a cross-built
+`kilo-panel-armv7`, when present, is packaged as `linux-armv7` next to it.
 
 Makefile shortcuts: `make release` (release binaries), `make package`
 (everything plus tarballs), `make verify` (all suites).
