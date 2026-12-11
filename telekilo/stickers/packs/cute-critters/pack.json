@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "cute-critters",
+  "name": "Cute Critters",
+  "author": "Telekilo Sticker Foundry",
+  "license": "CC0-1.0",
+  "version": 1,
+  "cover": "blob-wave.svg",
+  "stickers": [
+    {
+      "id": "blob-wave",
+      "name": "Blob Wave",
+      "file": "blob-wave.svg",
+      "animated": true,
+      "tags": [
+        "cute",
+        "animals",
+        "cozy",
+        "animated"
+      ],
+      "alt": "Blob Wave sticker from the Cute Critters pack"
+    },
+    {
+      "id": "cat-nod",
+      "name": "Nodding Cat",
+      "file": "cat-nod.svg",
+      "animated": true,
+      "tags": [
+        "cute",
+        "animals",
+        "cozy",
+        "animated"
+      ],
+      "alt": "Nodding Cat sticker from the Cute Critters pack"
+    },
+    {
+      "id": "bunny-bounce",
+      "name": "Bouncing Bunny",
+      "file": "bunny-bounce.svg",
+      "animated": true,
+      "tags": [
+        "cute",
+        "animals",
+        "cozy",
+        "animated"
+      ],
+      "alt": "Bouncing Bunny sticker from the Cute Critters pack"
+    },
+    {
+      "id": "bear-hug",
+      "name": "Bear Hug",
+      "file": "bear-hug.svg",
+      "animated": true,
+      "tags": [
+        "cute",
+        "animals",
+        "cozy",
+        "animated"
+      ],
+      "alt": "Bear Hug sticker from the Cute Critters pack"
+    },
+    {
+      "id": "frog-sip",
+      "name": "Sipping Frog",
+      "file": "frog-sip.svg",
+      "animated": true,
+      "tags": [
+        "cute",
+        "animals",
+        "cozy",
+        "animated"
+      ],
+      "alt": "Sipping Frog sticker from the Cute Critters pack"
+    },
+    {
+      "id": "ghost-boop",
+      "name": "Boo Ghost",
+      "file": "ghost-boop.svg",
+      "animated": true,
+      "tags": [
+        "cute",
+        "animals",
+        "cozy",
+        "animated"
+      ],
+      "alt": "Boo Ghost sticker from the Cute Critters pack"
+    }
+  ]
+}

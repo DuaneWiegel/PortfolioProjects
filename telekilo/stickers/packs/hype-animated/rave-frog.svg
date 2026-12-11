@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+<defs>
+<radialGradient id="glow" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="128" cy="158" rx="90" ry="76" fill="#1b1230" opacity="0.18"/>
+<ellipse cx="128" cy="150" rx="86" ry="72" fill="#7bf1c8"/>
+<ellipse cx="128" cy="132" rx="68" ry="46" fill="url(#glow)"/>
+<circle cx="88" cy="88" r="22" fill="#7bf1c8"/>
+<circle cx="168" cy="88" r="22" fill="#7bf1c8"/>
+<circle cx="88" cy="90" r="7" fill="#1b1230"/>
+<circle cx="168" cy="90" r="7" fill="#1b1230"/>
+<path d="M104 154 q24 34 48 0 q-24 12 -48 0z" fill="#1b1230"/>
+<rect x="40" y="216" width="38" height="10" rx="5" fill="#ff4d6d"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" begin="0.0s" repeatCount="indefinite"/></rect>
+<rect x="86" y="216" width="38" height="10" rx="5" fill="#ffd166"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" begin="0.2s" repeatCount="indefinite"/></rect>
+<rect x="132" y="216" width="38" height="10" rx="5" fill="#2ec4b6"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" begin="0.4s" repeatCount="indefinite"/></rect>
+<rect x="178" y="216" width="38" height="10" rx="5" fill="#b892ff"><animate attributeName="opacity" values="0.2;1;0.2" dur="0.8s" begin="0.6000000000000001s" repeatCount="indefinite"/></rect>
+<path d="M56 48 L58.4 53.6 L64 56 L58.4 58.4 L56 64 L53.6 58.4 L48 56 L53.6 53.6 Z" fill="#ffd166"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></path>
+<path d="M200 41 L202.7 47.3 L209 50 L202.7 52.7 L200 59 L197.3 52.7 L191 50 L197.3 47.3 Z" fill="#ffd166"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.6s" begin="0.25s" repeatCount="indefinite"/></path>
+</svg>

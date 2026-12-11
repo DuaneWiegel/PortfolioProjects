@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "hype-animated",
+  "name": "Hype Animated",
+  "author": "Telekilo Sticker Foundry",
+  "license": "CC0-1.0",
+  "version": 1,
+  "cover": "lets-go.svg",
+  "stickers": [
+    {
+      "id": "lets-go",
+      "name": "Let's Go",
+      "file": "lets-go.svg",
+      "animated": true,
+      "tags": [
+        "hype",
+        "animated",
+        "chaos",
+        "animated"
+      ],
+      "alt": "Let's Go sticker from the Hype Animated pack"
+    },
+    {
+      "id": "fire-spin",
+      "name": "Fire Spin",
+      "file": "fire-spin.svg",
+      "animated": true,
+      "tags": [
+        "hype",
+        "animated",
+        "chaos",
+        "animated"
+      ],
+      "alt": "Fire Spin sticker from the Hype Animated pack"
+    },
+    {
+      "id": "party-pop",
+      "name": "Party Pop",
+      "file": "party-pop.svg",
+      "animated": true,
+      "tags": [
+        "hype",
+        "animated",
+        "chaos",
+        "animated"
+      ],
+      "alt": "Party Pop sticker from the Hype Animated pack"
+    },
+    {
+      "id": "mind-blown",
+      "name": "Mind Blown",
+      "file": "mind-blown.svg",
+      "animated": true,
+      "tags": [
+        "hype",
+        "animated",
+        "chaos",
+        "animated"
+      ],
+      "alt": "Mind Blown sticker from the Hype Animated pack"
+    },
+    {
+      "id": "coffee-chug",
+      "name": "Coffee Chug",
+      "file": "coffee-chug.svg",
+      "animated": true,
+      "tags": [
+        "hype",
+        "animated",
+        "chaos",
+        "animated"
+      ],
+      "alt": "Coffee Chug sticker from the Hype Animated pack"
+    },
+    {
+      "id": "rave-frog",
+      "name": "Rave Frog",
+      "file": "rave-frog.svg",
+      "animated": true,
+      "tags": [
+        "hype",
+        "animated",
+        "chaos",
+        "animated"
+      ],
+      "alt": "Rave Frog sticker from the Hype Animated pack"
+    }
+  ]
+}

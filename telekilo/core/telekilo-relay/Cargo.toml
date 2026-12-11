@@ -1,0 +1,30 @@
+[package]
+name = "telekilo-relay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "telekilo_relay"
+path = "src/lib.rs"
+
+[[bin]]
+name = "telekilo-relay"
+path = "src/main.rs"
+
+[dependencies]
+telekilo-crypto = { workspace = true }
+telekilo-protocol = { workspace = true }
+axum = { version = "0.8", features = ["ws"] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["fs", "cors"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+x25519-dalek = "2"
+
+[dev-dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
